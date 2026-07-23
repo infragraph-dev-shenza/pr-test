@@ -2,7 +2,7 @@
 
 terraform {
   cloud {
-    organization = "YOUR_TFC_ORG"
+    organization = "shenza1-test"
 
     workspaces {
       name = "pr-test"
