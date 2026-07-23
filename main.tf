@@ -22,21 +22,21 @@ provider "aws" {
   region = var.aws_region
 }
 
-resource "aws_security_group" "infragraph" {
-  name        = "infragraph-${var.environment}-sg"
-  description = "Infragraph test security group"
+resource "aws_cloudwatch_log_group" "infragraph" {
+  name              = "/infragraph/${var.environment}"
+  retention_in_days = 7
 
   tags = {
-    Name        = "infragraph-${var.environment}-sg"
+    Name        = "infragraph-${var.environment}-logs"
     Environment = var.environment
     ManagedBy   = "terraform"
   }
 }
 
-output "security_group_id" {
-  value = aws_security_group.infragraph.id
+output "log_group_name" {
+  value = aws_cloudwatch_log_group.infragraph.name
 }
 
-output "security_group_arn" {
-  value = aws_security_group.infragraph.arn
+output "log_group_arn" {
+  value = aws_cloudwatch_log_group.infragraph.arn
 }
