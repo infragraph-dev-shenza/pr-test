@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "bucket_name" {
   description = "Name of the S3 bucket (must be globally unique)"
   type        = string
-  default     = "infragraph-test-bucket-${random_id.suffix.hex}"
+  default     = "infragraph-test-bucket"
 }
 
 variable "environment" {
