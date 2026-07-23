@@ -18,12 +18,15 @@ provider "aws" {
   region = var.aws_region
 }
 
+locals {
+  bucket_name = "${var.bucket_name}-${random_id.suffix.hex}"
+}
 resource "random_id" "suffix" {
   byte_length = 4
 }
 
 resource "aws_s3_bucket" "infragraph_bucket" {
-  bucket = var.bucket_name
+  bucket = local.bucket_name
 
   versioning {
     enabled = true
