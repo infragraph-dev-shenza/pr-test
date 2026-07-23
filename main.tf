@@ -1,6 +1,14 @@
 # Copyright IBM Corp. 2024, 2026
 
 terraform {
+  cloud {
+    organization = "YOUR_TFC_ORG"
+
+    workspaces {
+      name = "pr-test"
+    }
+  }
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
