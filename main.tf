@@ -1,6 +1,14 @@
 # Copyright IBM Corp. 2024, 2026
 
 terraform {
+  cloud {
+    organization = "shenza1-test"
+
+    workspaces {
+      name = "pr-test"
+    }
+  }
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -14,22 +22,21 @@ provider "aws" {
   region = var.aws_region
 }
 
-resource "aws_instance" "example" {
-  # Amazon Linux 2023 AMI (us-east-1) — hardcoded to avoid ec2:DescribeImages
-  ami           = var.ami_id
-  instance_type = var.instance_type
+resource "aws_security_group" "infragraph" {
+  name        = "infragraph-${var.environment}-sg"
+  description = "Infragraph test security group"
 
   tags = {
-    Name        = var.instance_name
+    Name        = "infragraph-${var.environment}-sg"
     Environment = var.environment
     ManagedBy   = "terraform"
   }
 }
 
-output "instance_id" {
-  value = aws_instance.example.id
+output "security_group_id" {
+  value = aws_security_group.infragraph.id
 }
 
-output "public_ip" {
-  value = aws_instance.example.public_ip
+output "security_group_arn" {
+  value = aws_security_group.infragraph.arn
 }
