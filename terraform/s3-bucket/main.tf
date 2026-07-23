@@ -35,6 +35,7 @@ resource "aws_s3_bucket" "infragraph_bucket" {
         sse_algorithm = "AES256"
       }
     }
+Project     = "infragraph-demo"
   }
 
   tags = {
